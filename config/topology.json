@@ -1,0 +1,12 @@
+{
+  "hosts": [
+    {"id":"dev","reachable":["ci","jump"]},
+    {"id":"ci","reachable":["core-db"]},
+    {"id":"jump","reachable":["core-db"]},
+    {"id":"core-db","critical":true,"reachable":[]}
+  ],
+  "secrets": [
+    {"id":"db_backup","found_on":"dev","scope":"prod","hosts":["dev","ci"]},
+    {"id":"ci_token","found_on":"ci","scope":"*","hosts":["ci"]}
+  ]
+}
