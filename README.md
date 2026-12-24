@@ -6,19 +6,26 @@
 
 ```bash
 cd pivotpath
-python -m pip install -e .
+python -m pip install "pivotpath @ git+https://github.com/xuange-hu/pivotpath@v1"
 python -m pivotpath --topology config/topology.json
 python -m pivotpath --topology config/topology.json --format json
 python -m pivotpath --topology config/topology.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 pivotpath report
-  scanned   : 3
-  findings  : 2
-  [critical  ] PV001 topology.json:1 secret=db_backup hops=2 to=core-db
+  scanned   : 2
+  findings  : 4
+  [critical] PV001 topology.json:1 critical asset within two hops
+             evidence: secret=db_backup hops=2 to=core-db
+  [critical] PV001 topology.json:2 critical asset within two hops
+             evidence: secret=ci_token hops=1 to=core-db
+  [high    ] PV004 topology.json:1 secret shared across hosts
+             evidence: secret=db_backup hosts=['dev', 'ci']
+  [high    ] PV002 topology.json:2 wildcard secret scope
+             evidence: secret=ci_token scope=*
 ```
 
 ## 规则表
