@@ -1,5 +1,8 @@
 # pivotpath
 
+
+[![ci](https://github.com/xuange-hu/pivotpath/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/pivotpath/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/pivotpath/releases/tag/v1)
+
 **CyberStrikeAI 13 分钟打穿 3 台服务器,枢轴只是配置文件里的一把密钥。pivotpath 从密钥落点出发算 BFS 最短路径,告诉你哪把 key 两跳就能到核心主机。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
